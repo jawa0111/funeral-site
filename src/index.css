@@ -1,0 +1,104 @@
+:root {
+  --bg: #0e0d0b;
+  --bg-soft: #16140f;
+  --bg-panel: #1c1a15;
+  --cream: #f3ece1;
+  --muted: #b7ac9b;
+  --gold: #b08d57;
+  --gold-soft: #c9a87a;
+  --rose: #c99a9a;
+  --line: rgba(176, 141, 87, 0.22);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Jost', -apple-system, Segoe UI, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+
+h1, h2, h3, h4 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.container { width: min(1180px, 90%); margin-inline: auto; }
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.eyebrow::before {
+  content: '';
+  width: 34px;
+  height: 1px;
+  background: var(--gold);
+  display: inline-block;
+}
+
+.section { padding: clamp(5rem, 10vw, 9rem) 0; position: relative; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 2.1rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border: 1px solid var(--gold);
+  color: var(--cream);
+  background: transparent;
+  border-radius: 2px;
+  transition: all 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: translateY(101%);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: -1;
+}
+.btn:hover { color: #14120e; border-color: var(--gold); }
+.btn:hover::after { transform: translateY(0); }
+.btn.solid { background: var(--gold); color: #14120e; }
+.btn.solid::after { background: var(--cream); }
+
+.section-title {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  margin-top: 1.1rem;
+  max-width: 20ch;
+}
+.section-title em { color: var(--gold-soft); font-style: italic; }
+
+::selection { background: var(--gold); color: #14120e; }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #3a352b; border-radius: 10px; }
